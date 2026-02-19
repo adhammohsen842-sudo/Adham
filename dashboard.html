@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Dashboard — Mohsen's Family</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="container">
+    <div class="top-bar">
+      <div class="welcome">
+        <h1>Mohsen's Family</h1>
+        <div class="muted">Private family area</div>
+      </div>
+      <div>
+        <a class="logout" id="logoutBtn" href="#">Logout</a>
+      </div>
+    </div>
+
+    <section class="card">
+      <h2 id="greeting">Welcome</h2>
+      <p id="memberSince" class="muted"></p>
+      <div id="usersList" style="margin-top:12px"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+  <script>
+    const s = window.AuthApp.requireAuth(true);
+    if(s){
+      document.getElementById('greeting').textContent = `Welcome, ${s.name || s.email}`;
+      const users = window.AuthApp.getUsers();
+      const ul = document.getElementById('usersList');
+      ul.innerHTML = '<h3>Family members</h3>' + (users.length? '<ul>'+users.map(u=>`<li>${u.name} — ${u.email}</li>`).join('')+'</ul>':'<div class="muted">No members yet</div>');
+      document.getElementById('memberSince').textContent = `Logged in as ${s.email}`;
+      document.getElementById('logoutBtn').addEventListener('click',(e)=>{e.preventDefault();window.AuthApp.logout()});
+    }
+  </script>
+</body>
+</html>
